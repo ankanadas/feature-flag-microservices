@@ -1,0 +1,27 @@
+package com.demo.userservice.repository;
+
+import com.demo.userservice.model.User;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Repository
+public class UserRepository {
+    private final ConcurrentHashMap<String, User> users = new ConcurrentHashMap<>();
+
+    public User save(User user) {
+        users.put(user.getId(), user);
+        return user;
+    }
+
+    public Optional<User> findById(String id) {
+        return Optional.ofNullable(users.get(id));
+    }
+
+    public List<User> findAll() {
+        return new ArrayList<>(users.values());
+    }
+}
